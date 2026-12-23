@@ -11,6 +11,9 @@ Changing a model string is a 1-line edit—but cheaper or newer models routinely
 ![ModelDiff BLOCKED Report](assets/blocked_report.jpg)
 *20-sample audit: `gemini-3.5-flash-lite → gemini-3.1-flash-lite` looked like a **-37.1% cost win** ($14.95 → $9.41/mo @ 100k req/mo) with matching avg output tokens (50.2 → 49.5). `modeldiff` still marked it **BLOCKED** after catching a silently dropped tool call (`req_019`), a missing argument key (`req_016`), and an **84% p95 latency jump** (932 ms → 1719 ms).*
 
+![ModelDiff SAFE TO SWAP Report](assets/safe_to_swap-report.jpg)
+*2-sample sanity check: `gemini-3.5-flash-lite → gemini-3.1-flash-lite` showing a clean **SAFE TO SWAP** verdict with **-35.9% lower cost** ($6.38 → $4.09/mo @ 100k req/mo), faster p95 latency (1503 ms → 1241 ms), and 0 regressions.*
+
 ## Quickstart
 
 ```bash
