@@ -53,6 +53,4 @@ Note on sample size: The included 20-prompt run is a quick smoke-test demo. For 
 
 **Need a Hands-On Migration Audit?**
 
-modeldiff is free and open-source. If you're migrating production workflows off gpt-4o / gpt-4.1 before January 14, 2027 and want a done-for-you audit (log export, multi-model replay, prompt/tool-schema fixes, and a go-live report), reach out directly:
-
-LinkedIn: vassilis-kafiris (DMs open)
+modeldiff is free and open-source. If you're migrating production workflows off gpt-4o / gpt-4.1 before January 14, 2027 and want a done-for-you audit (log export, multi-model replay, prompt/tool-schema fixes, and a go-live report), reach out.
