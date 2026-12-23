@@ -20,3 +20,15 @@ Changing a model string is a 1-line edit—but cheaper or newer models routinely
 git clone [https://github.com/VKafiris/modeldiff.git](https://github.com/VKafiris/modeldiff.git)
 cd modeldiff
 pip install -e .
+
+Set your API key (works with OpenAI, Gemini OpenAI-compatible endpoints, OpenRouter, Groq, or Ollama):
+
+```bash
+# macOS / Linux
+export OPENAI_API_KEY="your-key"
+
+# Windows PowerShell
+$env:OPENAI_API_KEY="your-key"
+
+modeldiff run -i stress_logs.jsonl --from gpt-4o --to gpt-6-luna -o ./reports
+```
