@@ -1,0 +1,19 @@
+# modeldiff
+
+**Audit LLM model swaps before they silently break production.**
+
+OpenAI is shutting down `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, and `gpt-4.1-mini` from the API on **January 14, 2027** (pointing to `gpt-6-luna`), and Anthropic retires Claude Opus 4.5 on **January 22, 2027**.
+
+Changing a model string is a 1-line edit—but cheaper or newer models routinely drop tool calls, alter JSON keys, or nearly double your p95 latency while looking like a clean cost win.
+
+`modeldiff` replays your real JSONL logs against both models, pulls live token pricing automatically, and outputs a visual go/no-go HTML report.
+
+![ModelDiff BLOCKED Report](assets/blocked-report.png)
+*20-sample audit: `gemini-3.5-flash-lite → gemini-3.1-flash-lite` looked like a **-37.1% cost win** ($14.95 → $9.41/mo @ 100k req/mo) with matching avg output tokens (50.2 → 49.5). `modeldiff` still marked it **BLOCKED** after catching a silently dropped tool call (`req_019`), a missing argument key (`req_016`), and an **84% p95 latency jump** (932 ms → 1719 ms).*
+
+## Quickstart
+
+```bash
+git clone [https://github.com/VKafiris/modeldiff.git](https://github.com/VKafiris/modeldiff.git)
+cd modeldiff
+pip install -e .

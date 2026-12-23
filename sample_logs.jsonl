@@ -1,0 +1,2 @@
+{"id": "req_001", "messages": [{"role": "user", "content": "Return a JSON object with keys 'city' and 'country' for Athens."}], "response_format": {"type": "json_object"}}
+{"id": "req_002", "messages": [{"role": "user", "content": "Create a support ticket titled 'Login broken' with high priority."}], "tools": [{"type": "function", "function": {"name": "create_ticket", "parameters": {"type": "object", "properties": {"title": {"type": "string"}, "priority": {"type": "string"}}, "required": ["title", "priority"]}}}]}
