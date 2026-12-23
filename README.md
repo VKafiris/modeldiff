@@ -17,7 +17,7 @@ Changing a model string is a 1-line edit—but cheaper or newer models routinely
 ## Quickstart
 
 ```bash
-git clone [https://github.com/VKafiris/modeldiff.git](https://github.com/VKafiris/modeldiff.git)
+git clone https://github.com/VKafiris/modeldiff.git
 cd modeldiff
 pip install -e .
 
@@ -32,3 +32,24 @@ $env:OPENAI_API_KEY="your-key"
 
 modeldiff run -i stress_logs.jsonl --from gpt-4o --to gpt-6-luna -o ./reports
 ```
+
+**What It Checks**
+JSON parseability & structure across nested schemas
+
+Tool-call mismatches (TOOL_NAME_MISMATCH, TOOL_ARG_KEY_MISMATCH, dropped parallel calls)
+
+Live dynamic pricing (pulled from LiteLLM/OpenRouter registries with a 24h local cache, projected to 100k req/mo)
+
+p95 latency & output token drift
+
+Verdict badge: SAFE_TO_SWAP, REVIEW_REQUIRED, or BLOCKED
+
+**Why modeldiff (vs. Promptfoo / Eval Suites)?**
+modeldiff is built for zero-config migration triage, not full eval suites. Replay a raw JSONL export of your existing logs once and get a single HTML go/no-go report with live LiteLLM/OpenRouter pricing—no YAML configs or test harness required.
+
+Note on sample size: The included 20-prompt run is a quick smoke-test demo. For production migrations, pass a larger JSONL export of your real traffic.
+
+**Need a Hands-On Migration Audit?**
+modeldiff is free and open-source. If you're migrating production workflows off gpt-4o / gpt-4.1 before January 14, 2027 and want a done-for-you audit (log export, multi-model replay, prompt/tool-schema fixes, and a go-live report), reach out directly:
+
+LinkedIn: vassilis-kafiris (DMs open)
